@@ -49,25 +49,22 @@ Designed with zero heavy frontend frameworks for instant loading, high accessibi
 
 ## Getting Started
 
-### Option 1: Static Preview (Frontend Only)
+- **Option 1: Static Preview (Frontend Only)**
+  - Open index.html directly in any modern browser, or serve the folder using any static file server:
 
-Open index.html directly in any modern browser, or serve the folder using any static file server:
+  - Bash
+    - python3 -m http.server 8000
+    - Then visit http://localhost:8000.
 
-Bash
-python3 -m http.server 8000
-Then visit http://localhost:8000.
+- **Option 2: Demo Mode with Local Excel Order Logging**
+  - **Install openpyxl:**
+    - Bash
+      - python3 -m pip install openpyxl
+      - Ensure Simple_Store_Orders.xlsx is closed in Excel/LibreOffice, then run:
 
-### Option 2: Demo Mode with Local Excel Order Logging
-
-Install openpyxl:
-
-Bash
-python3 -m pip install openpyxl
-Ensure Simple_Store_Orders.xlsx is closed in Excel/LibreOffice, then run:
-
-Bash
-python3 server.py
-Visit http://localhost:8000. Any submitted order or maintenance request will automatically append to the Excel sheets alongside opening WhatsApp.
+    - Bash
+      - python3 server.py
+      - Visit http://localhost:8000. Any submitted order or maintenance request will automatically append to the Excel sheets alongside opening WhatsApp.
 
 ---
 
