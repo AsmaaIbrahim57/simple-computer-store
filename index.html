@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متجر القطاوية للكمبيوتر - إكسسوارات الكمبيوتر واللابتوب في القطاوية</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="إكسسوارات جيمنج، لابتوبات وتجميعات، هاردات ورامات، كابلات وشواحن، وصيانة وتجميع في القطاوية - مركز أبو حماد، الشرقية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="favicon.svg" alt="" width="34" height="34"><span id="brand-name">متجر القطاوية للكمبيوتر</span></a>
+    <nav>
+      <a href="#services">خدماتنا</a>
+      <a href="#shop">المنتجات</a>
+      <a href="#service-form">صيانة وتجميع</a>
+      <a href="#location">موقعنا</a>
+    </nav>
+    <button id="open-cart" class="cart-btn" aria-label="فتح السلة">السلة <span id="cart-count">0</span></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero home">
+    <div class="wrap">
+      <h1>كل ما يحتاجه جهازك في مكان واحد</h1>
+      <p>لابتوبات وتجميعات، رامات وهاردات، إكسسوارات جيمنج، وصيانة بضمان. في القطاوية، أمام محل الرضا.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#shop">تصفح المنتجات</a>
+        <a class="btn ghost" href="#service-form">احجز صيانة</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="wrap section home">
+    <h2>خدماتنا</h2>
+    <div class="services" id="services-list"></div>
+  </section>
+
+  <section id="shop" class="wrap section home">
+    <h2>المنتجات</h2>
+    <div class="tools">
+      <input id="search" type="search" placeholder="ابحث عن منتج..." aria-label="بحث">
+      <div id="cats" class="chips" role="group" aria-label="الأقسام"></div>
+    </div>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="muted" hidden>لا توجد منتجات مطابقة. جرّب كلمة أخرى أو قسماً مختلفاً.</p>
+  </section>
+
+  <section id="service-form" class="wrap section home">
+    <h2>حجز صيانة أو طلب تجميع</h2>
+    <form id="svc" class="card form" novalidate>
+      <label>نوع الطلب
+        <select name="type">
+          <option>صيانة لابتوب</option>
+          <option>صيانة كمبيوتر</option>
+          <option>تجميع جهاز جديد</option>
+          <option>ترقية (رامات / هارد)</option>
+        </select>
+      </label>
+      <label>الاسم <input name="name" maxlength="60" required autocomplete="name"></label>
+      <label>رقم الموبايل <input name="phone" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX" required autocomplete="tel"></label>
+      <label class="full">المشكلة أو المواصفات المطلوبة والميزانية
+        <textarea name="details" rows="4" maxlength="600" required></textarea>
+      </label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="err full" id="svc-err" role="alert"></p>
+      <button class="btn full" type="submit">إرسال الطلب على واتساب</button>
+    </form>
+  </section>
+
+  <section id="location" class="wrap section home">
+    <h2>موقعنا</h2>
+    <p class="muted">القطاوية، مركز أبو حماد، الشرقية - أمام محل الرضا (GMMF+GWQ)</p>
+    <iframe title="خريطة المتجر" loading="lazy" referrerpolicy="no-referrer"
+      src="https://www.google.com/maps?q=GMMF%2BGWQ&amp;output=embed"></iframe>
+    <p><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=GMMF%2BGWQ">افتح في خرائط جوجل</a></p>
+  </section>
+  <section id="pview" class="wrap section" hidden>
+    <a class="back" href="#shop">العودة إلى المنتجات</a>
+    <div class="pv">
+      <div class="gal">
+        <button id="pv-main" class="main" type="button" aria-label="تكبير الصورة"><img id="pv-img" alt=""></button>
+        <p class="muted hint">اضغط على الصورة للتكبير</p>
+        <div id="pv-thumbs" class="thumbs"></div>
+      </div>
+      <div id="pv-info" class="info"></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><div id="social" class="social" aria-label="تواصل معنا"></div><p>القطاوية - أبو حماد - الشرقية. جميع الحقوق محفوظة.</p></div></footer>
+
+<div id="scrim" class="scrim" hidden></div>
+<aside id="drawer" class="drawer" aria-label="سلة المشتريات" aria-hidden="true">
+  <div class="drawer-head"><h2>سلتك</h2><button id="close-cart" class="x" aria-label="إغلاق">×</button></div>
+  <div id="cart-items" class="cart-items"></div>
+  <form id="checkout" class="form" novalidate hidden>
+    <fieldset class="full">
+      <legend>طريقة الاستلام</legend>
+      <label class="radio"><input type="radio" name="method" value="pickup" checked> استلام من المحل (القطاوية)</label>
+      <label class="radio"><input type="radio" name="method" value="delivery"> توصيل للمنزل</label>
+    </fieldset>
+    <label>الاسم <input name="name" maxlength="60" required autocomplete="name"></label>
+    <label>رقم الموبايل <input name="phone" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX" required autocomplete="tel"></label>
+    <fieldset class="full addr" id="addr-wrap" hidden>
+      <legend>عنوان التوصيل</legend>
+      <label class="full">المحافظة <select name="gov" id="gov"></select></label>
+      <label>المدينة / المركز <input name="area" maxlength="60" autocomplete="address-level2"></label>
+      <label>الحي / القرية (اختياري) <input name="hood" maxlength="60"></label>
+      <label class="full">الشارع ورقم المبنى <input name="street" maxlength="100" autocomplete="street-address"></label>
+    </fieldset>
+    <label class="full">طريقة الدفع
+      <select name="pay">
+        <option>الدفع عند الاستلام</option>
+        <option>فودافون كاش</option>
+        <option>إنستاباي</option>
+      </select>
+    </label>
+    <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="totals full">
+      <div><span>المنتجات</span><b id="t-sub">0</b></div>
+      <div id="t-ship-row" hidden><span>التوصيل</span><b id="t-ship">0</b></div>
+      <div class="grand"><span>الإجمالي</span><b id="t-total">0</b></div>
+    </div>
+    <p class="err full" id="co-err" role="alert"></p>
+    <button class="btn full" type="submit">إرسال الطلب على واتساب</button>
+  </form>
+</aside>
+
+<div id="lb" class="lb" role="dialog" aria-modal="true" aria-label="عرض الصورة مكبّرة" hidden>
+  <div class="lb-bar">
+    <span id="lb-count"></span>
+    <button id="lb-in" type="button" aria-label="تكبير">+</button>
+    <button id="lb-out" type="button" aria-label="تصغير">−</button>
+    <button id="lb-reset" type="button">الحجم الأصلي</button>
+    <button id="lb-x" type="button" aria-label="إغلاق">×</button>
+  </div>
+  <div id="lb-stage" class="lb-stage"><img id="lb-img" alt="" draggable="false"></div>
+  <button id="lb-prev" class="lb-nav lb-prev" type="button" aria-label="الصورة السابقة">›</button>
+  <button id="lb-next" class="lb-nav lb-next" type="button" aria-label="الصورة التالية">‹</button>
+</div>
+
+<div id="done" class="done" role="dialog" aria-modal="true" aria-labelledby="done-title" hidden>
+  <div class="done-card">
+    <div class="tick" aria-hidden="true">✓</div>
+    <h2 id="done-title">شكراً لك!</h2>
+    <p class="done-id">رقم الطلب: <b id="done-id" dir="ltr"></b></p>
+    <ul id="done-lines" class="sum"></ul>
+    <p id="done-note" class="note" hidden></p>
+    <p>سنراجع طلبك ونؤكده معك على واتساب.</p>
+    <button id="done-ok" class="btn" type="button">تم</button>
+    <p class="muted small">لم يفتح واتساب؟ <a id="done-wa" target="_blank" rel="noopener noreferrer">افتحه من هنا</a></p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
