@@ -43,10 +43,12 @@ Designed with zero heavy frontend frameworks for instant loading, high accessibi
 ├── apple-touch-icon.png         # iOS home screen icon
 ├── server.py                    # (Optional Demo) Zero-dependency Python server to log orders into Excel locally
 └── Simple_Store_Orders.xlsx  # (Optional Demo) Pre-formatted RTL Excel tracker for orders & maintenance requests
-
+```
 
 ## Getting Started
+
 ### Option 1: Static Preview (Frontend Only)
+
 Open index.html directly in any modern browser, or serve the folder using any static file server:
 
 Bash
@@ -54,6 +56,7 @@ python3 -m http.server 8000
 Then visit http://localhost:8000.
 
 ### Option 2: Demo Mode with Local Excel Order Logging
+
 Install openpyxl:
 
 Bash
@@ -65,6 +68,7 @@ python3 server.py
 Visit http://localhost:8000. Any submitted order or maintenance request will automatically append to the Excel sheets alongside opening WhatsApp.
 
 ## Customization
+
 All store details can be updated from the CONFIG object at the top of app.js:
 
 Store name & currency
@@ -78,9 +82,13 @@ Vodafone Cash & InstaPay account details
 Social media links
 
 ## Deployment
+
 Ready for zero-config static deployment on Cloudflare Pages, GitHub Pages, or Netlify:
 
 Push the repository to GitHub.
 
 Connect the repository to Cloudflare Pages (no build command required; set output directory to /).
+
+```
+
 ```
