@@ -555,6 +555,25 @@ $("#checkout").addEventListener("submit", (e) => {
         ]
       : []),
   ].join("\n");
+  /*------------------ SAVE ORDER TO EXCEL SHEET -----------------*/
+  saveToExcel({
+    kind: "order",
+    id,
+    name,
+    phone,
+    itemsText: list
+      .map(({ p, q }) => `${p.name} × ${q} (${p.price * q})`)
+      .join(" + "),
+    sub,
+    delivery,
+    gov: delivery ? gov : "",
+    area: delivery ? clean(d.get("area")) : "",
+    hood: delivery ? clean(d.get("hood")) : "",
+    street: delivery ? clean(d.get("street")) : "",
+    fee,
+    pay,
+  });
+  /*----------------- END  SAVE ORDER TO EXCEL SHEET -----------------*/
   cart = {};
   save();
   closeCart();
@@ -599,6 +618,16 @@ $("#svc").addEventListener("submit", (e) => {
     `الموبايل: ${phone}`,
     `التفاصيل: ${details}`,
   ].join("\n");
+  /*------------------ SAVE ORDER TO EXCEL SHEET -----------------*/
+  saveToExcel({
+    kind: "service",
+    id,
+    type,
+    name,
+    phone,
+    details,
+  });
+  /*----------------- END  SAVE ORDER TO EXCEL SHEET -----------------*/
   form.reset();
   showDone({ id, text, lines: [type, details], note: "" });
 });
@@ -943,6 +972,14 @@ function renderSocial() {
       ),
     ),
   );
+}
+
+function saveToExcel(payload) {
+  fetch("/api/save", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  }).catch(() => {});
 }
 
 renderCats();
