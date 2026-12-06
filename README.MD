@@ -1,6 +1,6 @@
-# Qattawiya Computer Store — E-Commerce & Service Booking Web App
+# Simple Computer Store — E-Commerce & Service Booking Web App
 
-A fast, responsive, full-Arabic (RTL) e-commerce storefront and service booking demo built for a computer and laptop accessories retail store in Qattawiya, Abu Hammad, Sharqia, Egypt.
+A fast, responsive, full-Arabic (RTL) e-commerce storefront and service booking demo built for a computer and laptop accessories retail store in Egypt.
 
 Designed with zero heavy frontend frameworks for instant loading, high accessibility, strict security headers, and seamless WhatsApp order fulfillment.
 
@@ -19,13 +19,13 @@ Designed with zero heavy frontend frameworks for instant loading, high accessibi
   - Custom zoomable lightbox supporting mouse wheel zoom, double-click zoom, touch pinch-to-zoom, drag panning, and RTL keyboard arrow navigation.
 - **Interactive Slide-Out Shopping Cart & Checkout:**
   - Persistent cart state via `localStorage` with quantity controls and item removal.
-  - Dynamic delivery options: **Store Pickup** (Qattawiya) or **Home Delivery** with automatic governorate-based shipping fee calculation.
+  - Dynamic delivery options: **Store Pickup** or **Home Delivery** with automatic governorate-based shipping fee calculation.
   - Multiple payment methods (_Cash on Delivery_, _Vodafone Cash_, _InstaPay_) with tailored post-order payment instructions.
   - Client-side validation (Egyptian mobile format check) and honeypot spam protection.
 - **Maintenance & Custom PC Build Booking Form:** Dedicated request form allowing customers to submit repair issues or custom PC build specifications and budgets directly.
 - **WhatsApp Order Fulfillment & Local Excel Demo Logger:**
   - Generates a unique reference ID (`O...` for orders, `S...` for services) and opens a pre-formatted WhatsApp message for instant store confirmation.
-  - Includes an optional lightweight Python local demo server (`server.py`) that logs orders and maintenance requests directly into a formatted RTL Excel workbook (`Qattawiya_Store_Orders.xlsx`).
+  - Includes an optional lightweight Python local demo server (`server.py`) that logs orders and maintenance requests directly into a formatted RTL Excel workbook (`Simple_Store_Orders.xlsx`).
 - **Store Location & Social Integration:** Embedded Google Maps view using Plus Code (`GMMF+GWQ`), direct navigation link, and social contact icons.
 - **Security-First Configuration:** Pre-configured `_headers` file enforcing Content Security Policy (CSP), `X-Frame-Options`, `X-Content-Type-Options`, and strict `Referrer-Policy` for static hosting (e.g., Cloudflare Pages).
 
@@ -42,28 +42,29 @@ Designed with zero heavy frontend frameworks for instant loading, high accessibi
 ├── favicon-192.png              # Standard web app icon
 ├── apple-touch-icon.png         # iOS home screen icon
 ├── server.py                    # (Optional Demo) Zero-dependency Python server to log orders into Excel locally
-└── Qattawiya_Store_Orders.xlsx  # (Optional Demo) Pre-formatted RTL Excel tracker for orders & maintenance requests
+└── Simple_Store_Orders.xlsx  # (Optional Demo) Pre-formatted RTL Excel tracker for orders & maintenance requests
 
-Getting Started
-Option 1: Static Preview (Frontend Only)
+
+## Getting Started
+### Option 1: Static Preview (Frontend Only)
 Open index.html directly in any modern browser, or serve the folder using any static file server:
 
 Bash
 python3 -m http.server 8000
 Then visit http://localhost:8000.
 
-Option 2: Demo Mode with Local Excel Order Logging
+### Option 2: Demo Mode with Local Excel Order Logging
 Install openpyxl:
 
 Bash
 python3 -m pip install openpyxl
-Ensure Qattawiya_Store_Orders.xlsx is closed in Excel/LibreOffice, then run:
+Ensure Simple_Store_Orders.xlsx is closed in Excel/LibreOffice, then run:
 
 Bash
 python3 server.py
 Visit http://localhost:8000. Any submitted order or maintenance request will automatically append to the Excel sheets alongside opening WhatsApp.
 
-Customization
+## Customization
 All store details can be updated from the CONFIG object at the top of app.js:
 
 Store name & currency
@@ -76,7 +77,7 @@ Vodafone Cash & InstaPay account details
 
 Social media links
 
-Deployment
+## Deployment
 Ready for zero-config static deployment on Cloudflare Pages, GitHub Pages, or Netlify:
 
 Push the repository to GitHub.

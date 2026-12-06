@@ -3,7 +3,7 @@ import json
 from datetime import datetime
 import openpyxl
 
-EXCEL_FILE = "Qattawiya_Store_Orders.xlsx"
+EXCEL_FILE = "Simple_Store_Orders.xlsx"
 PORT = 8000
 
 class DemoHandler(http.server.SimpleHTTPRequestHandler):
