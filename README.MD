@@ -45,7 +45,11 @@ Designed with zero heavy frontend frameworks for instant loading, high accessibi
 └── Simple_Store_Orders.xlsx  # (Optional Demo) Pre-formatted RTL Excel tracker for orders & maintenance requests
 ```
 
+---
+
 ## Getting Started
+
+---
 
 ### Option 1: Static Preview (Frontend Only)
 
@@ -67,7 +71,11 @@ Bash
 python3 server.py
 Visit http://localhost:8000. Any submitted order or maintenance request will automatically append to the Excel sheets alongside opening WhatsApp.
 
+---
+
 ## Customization
+
+---
 
 All store details can be updated from the CONFIG object at the top of app.js:
 
@@ -81,14 +89,14 @@ Vodafone Cash & InstaPay account details
 
 Social media links
 
+---
+
 ## Deployment
+
+---
 
 Ready for zero-config static deployment on Cloudflare Pages, GitHub Pages, or Netlify:
 
 Push the repository to GitHub.
 
 Connect the repository to Cloudflare Pages (no build command required; set output directory to /).
-
-```
-
-```
