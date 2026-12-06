@@ -49,8 +49,6 @@ Designed with zero heavy frontend frameworks for instant loading, high accessibi
 
 ## Getting Started
 
----
-
 ### Option 1: Static Preview (Frontend Only)
 
 Open index.html directly in any modern browser, or serve the folder using any static file server:
@@ -75,8 +73,6 @@ Visit http://localhost:8000. Any submitted order or maintenance request will aut
 
 ## Customization
 
----
-
 All store details can be updated from the CONFIG object at the top of app.js:
 
 Store name & currency
@@ -92,8 +88,6 @@ Social media links
 ---
 
 ## Deployment
-
----
 
 Ready for zero-config static deployment on Cloudflare Pages, GitHub Pages, or Netlify:
 
