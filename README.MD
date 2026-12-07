@@ -96,8 +96,5 @@ Connect the repository to Cloudflare Pages (no build command required; set outpu
 
 ## Switching From Demo to Actual Data
 
-Remove ```text
-
-<meta name="robots" content="noindex">
-``` 
+Remove `<meta name="robots" content="noindex">`
 from index.html
