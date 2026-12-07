@@ -99,3 +99,7 @@ Connect the repository to Cloudflare Pages (no build command required; set outpu
 - Remove `<meta name="robots" content="noindex">`
   from index.html
 - Change `isDemo: false` in app.js
+
+## Product Images
+
+Product photos are sourced from Pexels and loaded through its image CDN using compressed, 2000px-wide URLs (`auto=compress`). Several products include multiple images to test the product-detail gallery, thumbnail navigation, scrolling, and zoom. An internet connection is required to load these photos. The images are illustrative catalog references, not proof of the exact model or stock item sold. See `IMAGE-SOURCES.md` for individual source pages and license notes. Replace them with photos of the actual inventory before publishing real products.

@@ -29,6 +29,10 @@ const SERVICES = [
   ["صيانة وتجميع", "تشخيص، تنظيف، تغيير تركيب وتثبيت ويندوز"],
 ];
 
+/* صور منتجات جاهزة من Pexels — يتم تحميل نسخة مضغوطة عالية الدقة من CDN */
+const pexelsImg = (id, width = 2000) =>
+  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${width}`;
+
 /* المنتجات تجريبية. لاحقاً تُحمَّل من products.json أو Google Sheets */
 const PRODUCTS = [
   {
@@ -38,6 +42,7 @@ const PRODUCTS = [
     price: 350,
     stock: true,
     icon: "🖱️",
+    images: [pexelsImg(28779687), pexelsImg(28779690), pexelsImg(6932748)],
   },
   {
     id: 2,
@@ -46,6 +51,7 @@ const PRODUCTS = [
     price: 950,
     stock: true,
     icon: "⌨️",
+    images: [pexelsImg(32755757), pexelsImg(32755782), pexelsImg(32755765)],
   },
   {
     id: 3,
@@ -54,6 +60,7 @@ const PRODUCTS = [
     price: 600,
     stock: true,
     icon: "🎧",
+    images: [pexelsImg(32755791), pexelsImg(10670819), pexelsImg(7862502)],
   },
   {
     id: 4,
@@ -62,6 +69,7 @@ const PRODUCTS = [
     price: 180,
     stock: false,
     icon: "🟦",
+    images: [pexelsImg(28779690), pexelsImg(28779687)],
   },
   {
     id: 5,
@@ -70,6 +78,7 @@ const PRODUCTS = [
     price: 17500,
     stock: true,
     icon: "💻",
+    images: [pexelsImg(20692999), pexelsImg(27200831), pexelsImg(12470762)],
   },
   {
     id: 6,
@@ -78,6 +87,7 @@ const PRODUCTS = [
     price: 12500,
     stock: true,
     icon: "💻",
+    images: [pexelsImg(21391574), pexelsImg(4930091), pexelsImg(6045231)],
   },
   {
     id: 7,
@@ -86,6 +96,7 @@ const PRODUCTS = [
     price: 21000,
     stock: true,
     icon: "🖥️",
+    images: [pexelsImg(20860011), pexelsImg(30469971), pexelsImg(17784701)],
   },
   {
     id: 8,
@@ -94,6 +105,7 @@ const PRODUCTS = [
     price: 850,
     stock: true,
     icon: "💾",
+    images: [pexelsImg(13595075), pexelsImg(11553188), pexelsImg(5335964)],
   },
   {
     id: 9,
@@ -102,6 +114,7 @@ const PRODUCTS = [
     price: 1500,
     stock: true,
     icon: "💾",
+    images: [pexelsImg(37368171), pexelsImg(13595075)],
   },
   {
     id: 10,
@@ -110,6 +123,7 @@ const PRODUCTS = [
     price: 1900,
     stock: false,
     icon: "🗄️",
+    images: [pexelsImg(20076002), pexelsImg(5951759), pexelsImg(13595075)],
   },
   {
     id: 11,
@@ -118,6 +132,7 @@ const PRODUCTS = [
     price: 700,
     stock: true,
     icon: "🧠",
+    images: [pexelsImg(40933989), pexelsImg(34006659), pexelsImg(37113174)],
   },
   {
     id: 12,
@@ -126,6 +141,7 @@ const PRODUCTS = [
     price: 750,
     stock: true,
     icon: "🧠",
+    images: [pexelsImg(40933989), pexelsImg(7594824), pexelsImg(34006659)],
   },
   {
     id: 13,
@@ -134,6 +150,7 @@ const PRODUCTS = [
     price: 120,
     stock: true,
     icon: "🔌",
+    images: [pexelsImg(12997230), pexelsImg(12997239), pexelsImg(914915)],
   },
   {
     id: 14,
@@ -142,6 +159,7 @@ const PRODUCTS = [
     price: 650,
     stock: true,
     icon: "🔋",
+    images: [pexelsImg(15882042), pexelsImg(12997239)],
   },
   {
     id: 15,
@@ -150,6 +168,7 @@ const PRODUCTS = [
     price: 420,
     stock: true,
     icon: "🔗",
+    images: [pexelsImg(7054723), pexelsImg(7742586), pexelsImg(7742583)],
   },
   {
     id: 16,
@@ -158,6 +177,7 @@ const PRODUCTS = [
     price: 200,
     stock: true,
     icon: "📀",
+    images: [pexelsImg(13595068), pexelsImg(461461)],
   },
 ];
 
