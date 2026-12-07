@@ -94,7 +94,7 @@ Connect the repository to Cloudflare Pages (no build command required; set outpu
 
 ---
 
-## Switching from Demo to Actual Data
+## Switching From Demo to Actual Data
 
 Remove ```text
 
