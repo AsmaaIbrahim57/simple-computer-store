@@ -2,8 +2,9 @@
 /* ===== إعدادات المحل: عدّل هذه القيم فقط ===== */
 const CONFIG = {
   storeName: "متجر القطاوية للكمبيوتر", // اسم المحل (يظهر في الهيدر وعنوان التبويب)
-  defaultGovernorate: "الشرقية", // المحافظة المختارة مسبقاً في التوصيل
+  isDemo: true, // اجعلها false عند التحويل للبيانات الفعلية لإخفاء تنبيهات النسخة التجريبية
   whatsapp: "201000000000", // رقم واتساب المحل بصيغة دولية بدون + (تجريبي)
+  defaultGovernorate: "الشرقية", // المحافظة المختارة مسبقاً في التوصيل
   /* الشحن حسب المحافظة: أي محافظة غير مذكورة تأخذ السعر الافتراضي */
   shipping: {
     default: 80,
@@ -15,6 +16,8 @@ const CONFIG = {
   /* روابط صفحات المحل (استبدل store-name باسم الصفحة الحقيقي). اترك الرابط فارغاً "" لإخفاء الأيقونة */
   facebook: "https://facebook.com/store-name",
   instagram: "https://instagram.com/store-name",
+  phone: "01000000000", // رقم هاتف المحل للاتصال المباشر
+  hours: "يومياً من 10:00 صباحاً حتى 10:00 مساءً (عدا الجمعة من 2:00 ظهراً)", // ساعات العمل
   /* أيقونة واتساب تُبنى تلقائياً من رقم whatsapp أعلاه */
 };
 
@@ -533,6 +536,7 @@ $("#checkout").addEventListener("submit", (e) => {
     : "";
   const id = newId("O");
   const text = [
+    `${CONFIG.isDemo ? "[طلب تجريبي - نسخة عرض] " : ""}طلب جديد من الموقع - رقم الطلب: ${id}`,
     `طلب جديد من الموقع - رقم الطلب: ${id}`,
     ...list.map(
       ({ p, q }) => `- ${p.name} × ${q} = ${p.price * q} ${CONFIG.currency}`,
@@ -612,6 +616,7 @@ $("#svc").addEventListener("submit", (e) => {
     phone = clean(d.get("phone"));
   const id = newId("S");
   const text = [
+    `${CONFIG.isDemo ? "[طلب تجريبي - نسخة عرض] " : ""}طلب جديد من الموقع - رقم الطلب: ${id}`,
     `طلب جديد من الموقع - رقم الطلب: ${id}`,
     `النوع: ${type}`,
     `الاسم: ${name}`,
@@ -927,6 +932,17 @@ const ICONS = {
       ],
     ],
   },
+  phone: {
+    fill: true,
+    shapes: [
+      [
+        "path",
+        {
+          d: "M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.07 21 3 13.93 3 5a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z",
+        },
+      ],
+    ],
+  },
 };
 function iconSvg(def) {
   const svg = document.createElementNS(SVG_NS, "svg");
@@ -946,6 +962,7 @@ function iconSvg(def) {
   return svg;
 }
 function renderSocial() {
+  const cleanPhone = String(CONFIG.phone || "").replace(/[^\d+]/g, "");
   const links = [
     ["facebook", "فيسبوك", CONFIG.facebook],
     ["instagram", "إنستجرام", CONFIG.instagram],
@@ -956,15 +973,18 @@ function renderSocial() {
         ? "https://wa.me/" + CONFIG.whatsapp
         : "",
     ],
-  ].filter(([, , url]) => /^https:\/\//i.test(url || "")); // روابط https فقط
+    ["phone", `اتصل بنا: ${CONFIG.phone}`, cleanPhone ? "tel:" + cleanPhone : ""],
+  ].filter(([, , url]) => /^(https:\/\/|tel:)/i.test(url || ""));
+
   $("#social").replaceChildren(
     ...links.map(([key, label, url]) =>
       h(
         "a",
         {
           href: url,
-          target: "_blank",
-          rel: "noopener noreferrer",
+          ...(url.startsWith("https://")
+            ? { target: "_blank", rel: "noopener noreferrer" }
+            : {}),
           "aria-label": label,
           title: label,
         },
@@ -972,6 +992,19 @@ function renderSocial() {
       ),
     ),
   );
+
+  /* تعبئة بيانات التواصل وساعات العمل والتنبيه التجريبي */
+  if ($("#store-hours")) $("#store-hours").textContent = CONFIG.hours;
+  if ($("#store-phone-link")) {
+    $("#store-phone-link").textContent = CONFIG.phone;
+    $("#store-phone-link").href = "tel:" + cleanPhone;
+  }
+  if ($("#footer-contact")) {
+    $("#footer-contact").textContent = `ساعات العمل: ${CONFIG.hours} | هاتف: ${CONFIG.phone}`;
+  }
+  document.querySelectorAll(".demo-note").forEach((el) => {
+    el.hidden = !CONFIG.isDemo;
+  });
 }
 
 function saveToExcel(payload) {

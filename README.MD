@@ -96,5 +96,6 @@ Connect the repository to Cloudflare Pages (no build command required; set outpu
 
 ## Switching From Demo to Actual Data
 
-Remove `<meta name="robots" content="noindex">`
-from index.html
+- Remove `<meta name="robots" content="noindex">`
+  from index.html
+- Change `isDemo: false` in app.js

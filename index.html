@@ -15,6 +15,11 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="demo-banner demo-note" role="note" hidden>
+  <div class="wrap">
+    نسخة عرض تجريبية (Demo) — البيانات والأسعار والطلبات المعروضة لأغراض التجربة والمعاينة فقط.
+  </div>
+</div>
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#top"><img src="favicon.svg" alt="" width="34" height="34"><span id="brand-name">متجر القطاوية للكمبيوتر</span></a>
@@ -80,6 +85,10 @@
   <section id="location" class="wrap section home">
     <h2>موقعنا</h2>
     <p class="muted">القطاوية، مركز أبو حماد، الشرقية - أمام محل الرضا (GMMF+GWQ)</p>
+    <div class="contact-box">
+      <p><b>ساعات العمل:</b> <span id="store-hours"></span></p>
+      <p><b>للاستفسار والاتصال:</b> <a id="store-phone-link" dir="ltr" href="tel:01000000000">01000000000</a></p>
+    </div>
     <iframe title="خريطة المتجر" loading="lazy" referrerpolicy="no-referrer"
       src="https://www.google.com/maps?q=GMMF%2BGWQ&amp;output=embed"></iframe>
     <p><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=GMMF%2BGWQ">افتح في خرائط جوجل</a></p>
@@ -97,7 +106,13 @@
   </section>
 </main>
 
-<footer><div class="wrap"><div id="social" class="social" aria-label="تواصل معنا"></div><p>القطاوية - أبو حماد - الشرقية. جميع الحقوق محفوظة.</p></div></footer>
+<footer>
+  <div class="wrap">
+    <div id="social" class="social" aria-label="تواصل معنا"></div>
+    <p id="footer-contact" class="footer-info"></p>
+    <p>القطاوية - أبو حماد - الشرقية. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
 
 <div id="scrim" class="scrim" hidden></div>
 <aside id="drawer" class="drawer" aria-label="سلة المشتريات" aria-hidden="true">
