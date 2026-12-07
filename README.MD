@@ -91,3 +91,13 @@ Ready for zero-config static deployment on Cloudflare Pages, GitHub Pages, or Ne
 Push the repository to GitHub.
 
 Connect the repository to Cloudflare Pages (no build command required; set output directory to /).
+
+---
+
+## Switching from Demo to Actual Data
+
+Remove ```text
+
+<meta name="robots" content="noindex">
+``` 
+from index.html
